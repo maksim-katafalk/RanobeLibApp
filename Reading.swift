@@ -893,7 +893,7 @@ struct Reader:View {
         }
         .task(id:"\(startedReading ?? -1).\(spot.page/3).\(incognito).\(phase == .active).\(wifiOnly && !canPrefetch)",priority:.utility) {
             guard let startedReading,startedReading == spot.item,phase == .active,
-                  !incognito,!offline,(!wifiOnly || canPrefetch),let first = leaves.first,!first.url.isFileURL else { return }
+                  !incognito,!offline,(!wifiOnly || canPrefetch),let first = leaves.first,first.prose == nil,!first.url.isFileURL else { return }
             await PageBytes.warm(visible,from:spot.page,wifiOnly:wifiOnly)
         }
         .task(id:"\(edition?.id ?? 0).\(leaves.first?.id ?? 0).\(filter)") {
@@ -1041,17 +1041,8 @@ struct Reader:View {
                     Text("Слева направо").tag(1)
                     Text("Справа налево").tag(2)
                 }
-                Toggle("Переход к следующей главе",isOn:Binding(get:{!noAdvance},set:{noAdvance = !$0}))
-                Toggle("Свайп вниз к предыдущей главе",isOn:Binding(get:{!noBackSwipe},set:{noBackSwipe = !$0}))
-                Toggle("Скрывать рекламу · бета",isOn:$filter)
-                if filter && leaves.count > 1 {
-                    if hidden.contains(spot.page) {
-                        Button("Оставить эту страницу") { stream.update(spot.item) { row in row.hidden.remove(spot.page) } }
-                    } else if hidden.count < leaves.count-1 {
-                        Button("Скрыть эту страницу") { stream.update(spot.item) { row in row.hidden.insert(spot.page); row.revealing = false } }
-                    }
-                }
-                if filter && !hidden.isEmpty { Toggle("Показать скрытые (\(hidden.count))",isOn:Binding(get:{revealing},set:setRevealing)) }
+                Toggle("Кнопка следующей главы",isOn:Binding(get:{!noAdvance},set:{noAdvance = !$0}))
+                Toggle("Кнопка предыдущей главы",isOn:Binding(get:{!noBackSwipe},set:{noBackSwipe = !$0}))
             } label: { Image(systemName:"slider.horizontal.3").actionForeground() }.accessibilityLabel("Настройки чтения")
             if incognito { Image(systemName:"eye.slash.fill").actionForeground() }
             else if edition?.inferred == true { Image(systemName:"iphone").actionForeground().accessibilityLabel("Позиция только на устройстве") }

@@ -335,8 +335,8 @@ struct ReadingLayoutOptions:View {
             } header: { Text("Направление чтения") } footer: { Text(caption) }
             ReaderPreferences()
             Section {
-                Toggle("Переход к следующей главе",isOn:Binding(get:{!noAdvance},set:{noAdvance = !$0}))
-                Toggle("Свайп вниз к предыдущей главе",isOn:Binding(get:{!noBackSwipe},set:{noBackSwipe = !$0}))
+                Toggle("Кнопка следующей главы",isOn:Binding(get:{!noAdvance},set:{noAdvance = !$0}))
+                Toggle("Кнопка предыдущей главы",isOn:Binding(get:{!noBackSwipe},set:{noBackSwipe = !$0}))
             } footer: {
                 Text("Для перехода между главами используйте кнопки в начале и конце текста.")
             }
