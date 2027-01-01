@@ -4,10 +4,10 @@
 <h1 align="center">RanobeLib для iOS</h1>
 <p align="center">
   Неофициальный клиент <a href="https://ranobelib.me/">RanobeLib</a> для iPhone и iPad.<br>
-  Скачайте главы перед поездкой и продолжайте читать с того же абзаца.
+  Читайте в дороге без интернета и продолжайте дома с того же абзаца.
 </p>
 <p align="center">
-  <a href="https://github.com/maksim-katafalk/RanobeLibApp/actions/workflows/ios.yml"><b>Тестовые сборки</b></a> ·
+  <a href="https://github.com/maksim-katafalk/RanobeLibApp/releases/latest/download/RanobeLib.ipa"><b>Скачать IPA</b></a> ·
   <a href="#установка">Установка</a> ·
   <a href="#синхронизация">Синхронизация</a> ·
   <a href="./LICENSE">GPL-3.0</a>
@@ -24,11 +24,10 @@
 
 ## Установка
 
-Для тестовой версии 0.1.0 потребуется iOS или iPadOS 18 и новее.
+Для чтения потребуется iOS или iPadOS 18 и новее.
 
-1. Войдите в GitHub и откройте [сборки iOS](https://github.com/maksim-katafalk/RanobeLibApp/actions/workflows/ios.yml). Выберите последний успешный запуск ветки `main`.
-2. В разделе **Artifacts** скачайте **RanobeLib-test**. Распакуйте архив с файлами `RanobeLib.ipa` и `SHA256.txt`.
-3. Подпишите IPA своим сертификатом и установите приложение. Для входа через Google сохраните Bundle ID `io.github.maksim-katafalk.RanobeLibApp`.
+1. [Скачайте RanobeLib.ipa](https://github.com/maksim-katafalk/RanobeLibApp/releases/latest/download/RanobeLib.ipa) из [последнего релиза](https://github.com/maksim-katafalk/RanobeLibApp/releases/latest).
+2. Подпишите IPA своим сертификатом и установите приложение. Для входа через Google сохраните Bundle ID `io.github.maksim-katafalk.RanobeLibApp`.
 
 ## Синхронизация
 
@@ -45,5 +44,7 @@
 ## Сборка из исходников
 
 На Mac с установленным Xcode выполните в корне проекта команду `bash build.sh`. Скрипт запустит проверки и создаст неподписанный файл `build/RanobeLib.ipa`.
+
+## Лицензия
 
 Проект основан на [MangaLibApp](https://github.com/maksim-katafalk/MangaLibApp). Исходный код распространяется по [лицензии GPL-3.0](./LICENSE). Права на книги и иллюстрации принадлежат их правообладателям.
