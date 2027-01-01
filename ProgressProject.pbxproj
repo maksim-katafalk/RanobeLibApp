@@ -1,0 +1,105 @@
+// !$*UTF8*$!
+{
+    archiveVersion = 1;
+    classes = {};
+    objectVersion = 56;
+    objects = {
+        D00000000000000000000001 = {
+            isa = PBXProject;
+            attributes = { BuildIndependentTargetsInParallel = YES; };
+            buildConfigurationList = D0000000000000000000000A;
+            compatibilityVersion = "Xcode 14.0";
+            developmentRegion = ru;
+            knownRegions = (ru, en, Base);
+            mainGroup = D00000000000000000000002;
+            productRefGroup = D00000000000000000000003;
+            projectDirPath = "";
+            projectRoot = "";
+            targets = (D00000000000000000000004);
+        };
+        D00000000000000000000002 = {
+            isa = PBXGroup;
+            children = (D00000000000000000000005, D00000000000000000000003);
+            sourceTree = "<group>";
+        };
+        D00000000000000000000003 = {
+            isa = PBXGroup;
+            children = (D00000000000000000000006);
+            name = Products;
+            sourceTree = "<group>";
+        };
+        D00000000000000000000004 = {
+            isa = PBXNativeTarget;
+            buildConfigurationList = D0000000000000000000000B;
+            buildPhases = (D00000000000000000000008, D00000000000000000000009);
+            buildRules = ();
+            dependencies = ();
+            name = RanobeLibProgress;
+            productName = RanobeLibProgress;
+            productReference = D00000000000000000000006;
+            productType = "com.apple.product-type.app-extension";
+        };
+        D00000000000000000000005 = {
+            isa = PBXFileReference;
+            lastKnownFileType = sourcecode.swift;
+            path = ../Island.swift;
+            sourceTree = "<group>";
+        };
+        D00000000000000000000006 = {
+            isa = PBXFileReference;
+            explicitFileType = "wrapper.app-extension";
+            includeInIndex = 0;
+            path = RanobeLibProgress.appex;
+            sourceTree = BUILT_PRODUCTS_DIR;
+        };
+        D00000000000000000000007 = {isa = PBXBuildFile; fileRef = D00000000000000000000005; };
+        D00000000000000000000008 = {
+            isa = PBXSourcesBuildPhase;
+            buildActionMask = 2147483647;
+            files = (D00000000000000000000007);
+            runOnlyForDeploymentPostprocessing = 0;
+        };
+        D00000000000000000000009 = {
+            isa = PBXFrameworksBuildPhase;
+            buildActionMask = 2147483647;
+            files = ();
+            runOnlyForDeploymentPostprocessing = 0;
+        };
+        D0000000000000000000000A = {
+            isa = XCConfigurationList; buildConfigurations = (D0000000000000000000000C);
+            defaultConfigurationIsVisible = 0; defaultConfigurationName = Release;
+        };
+        D0000000000000000000000B = {
+            isa = XCConfigurationList; buildConfigurations = (D0000000000000000000000D);
+            defaultConfigurationIsVisible = 0; defaultConfigurationName = Release;
+        };
+        D0000000000000000000000C = {
+            isa = XCBuildConfiguration;
+            buildSettings = {
+                CLANG_ENABLE_MODULES = YES;
+                SDKROOT = iphoneos;
+                SWIFT_VERSION = 5.0;
+                IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+                SWIFT_OPTIMIZATION_LEVEL = "-O";
+                SWIFT_COMPILATION_MODE = wholemodule;
+            };
+            name = Release;
+        };
+        D0000000000000000000000D = {
+            isa = XCBuildConfiguration;
+            buildSettings = {
+                PRODUCT_NAME = RanobeLibProgress;
+                PRODUCT_BUNDLE_IDENTIFIER = "io.github.maksim-katafalk.RanobeLibApp.Progress";
+                INFOPLIST_FILE = Progress.plist;
+                GENERATE_INFOPLIST_FILE = NO;
+                TARGETED_DEVICE_FAMILY = "1,2";
+                SKIP_INSTALL = YES;
+                APPLICATION_EXTENSION_API_ONLY = YES;
+                SWIFT_ACTIVE_COMPILATION_CONDITIONS = WIDGET;
+                LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks", "@executable_path/../../Frameworks");
+            };
+            name = Release;
+        };
+    };
+    rootObject = D00000000000000000000001;
+}
